@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>BEYOND.STARS — A Little Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080817;
+  --white: #f5f0e8;
+  --gold: #e8d3a2;
+  --muted: #9995ae;
+  --purple: #9c83d9;
+  --line: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(74,48,130,.22), transparent 42%),
+    radial-gradient(ellipse at 85% 65%, rgba(39,72,130,.17), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(90,49,112,.12), transparent 45%),
+    #080817;
+}
+
+#stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nebula {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .16;
+  animation: nebulaFloat 18s ease-in-out infinite alternate;
+}
+
+.nebula.one {
+  background: #7652c7;
+  top: 5%;
+  left: -15%;
+}
+
+.nebula.two {
+  background: #315c9c;
+  right: -20%;
+  top: 45%;
+  animation-delay: -8s;
+}
+
+.nebula.three {
+  background: #a45c9c;
+  left: 30%;
+  bottom: -35%;
+  animation-delay: -4s;
+}
+
+@keyframes nebulaFloat {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(55px,-35px) scale(1.2); }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  opacity: 0;
+  transform: rotate(-35deg);
+  animation: shooting 7s linear infinite;
+}
+
+.shooting-star:nth-child(2) {
+  top: 25%;
+  left: 75%;
+  animation-delay: 3s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 65%;
+  left: 20%;
+  animation-delay: 6s;
+}
+
+@keyframes shooting {
+  0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+  5% { opacity: .8; }
+  18% { opacity: 0; transform: translate(-300px,180px) rotate(-35deg); }
+  100% { opacity: 0; }
+}
+
+main, nav, footer {
+  position: relative;
+  z-index: 2;
+}
+
+nav {
+  width: 100%;
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.nav-links > a {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#musicControl {
+  border: 1px solid rgba(232,211,162,.4);
+  border-radius: 30px;
+  color: var(--gold);
+  background: rgba(232,211,162,.06);
+  padding: 9px 13px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#musicControl:hover {
+  background: rgba(232,211,162,.15);
+  border-color: var(--gold);
+}
+
+.hero {
+  min-height: 50px;
+  height: calc(100svh - 82px);
+  max-height: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.hero-content {
+  max-width: 760px;
+  animation: fadeUp 1.5s ease both;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(65px, 12vw, 125px);
+  line-height: .88;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 420px;
+  margin: 30px auto 35px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+.primary-link {
+  display: inline-block;
+  border: 1px solid rgba(232,211,162,.55);
+  padding: 15px 28px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  transition: .35s;
+}
+
+.primary-link:hover {
+  background: var(--gold);
+  color: var(--bg);
+  box-shadow: 0 0 35px rgba(232,211,162,.2);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 5px;
+  margin: 13px auto 0;
+  background: linear-gradient(var(--gold), transparent);
+}
+
+.section {
+  width: 84%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 400;
+}
+
+.section-heading h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+/* MUSIC CARDS */
+
+.music-section {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 65px 0 120px;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0,1fr));
+  gap: 22px;
+}
+
+.song-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(14px);
+  transition: .4s;
+}
+
+.song-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(232,211,162,.45);
+  background: rgba(255,255,255,.065);
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 125px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255,255,255,.07);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s;
+}
+
+.song-card:hover .cover img {
+  transform: scale(1.06);
+}
+
+.song-info {
+  min-width: 0;
+}
+
+.song-number {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.song-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.song-info p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.open-song {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+}
+
+/* ADVENTURE AREAS */
+
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px;
+}
+
+.area-card {
+  min-height: 190px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .4s;
+}
+
+.area-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(232,211,162,.45);
+  background: rgba(255,255,255,.07);
+}
+
+.area-icon {
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.area-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin-top: 22px;
+}
+
+.area-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.area-arrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+/* FINAL SECTION */
+
+.final-section {
+  text-align: center;
+  padding: 110px 20px 130px;
+}
+
+.final-section .star-symbol {
+  color: var(--gold);
+  font-size: 34px;
+  margin-bottom: 25px;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .5; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.final-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 70px);
+  font-weight: 300;
+}
+
+.final-section h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.final-section p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  max-width: 390px;
+  margin: 20px auto 30px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  animation: pageFade 1.2s ease both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  nav {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links > a {
+    font-size: 9px;
+  }
+
+  #musicControl {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 650px;
+    height: calc(90svh - 70px);
+    padding: 50px 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(60px, 16vw, 95px);
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+    max-width: 310px;
+  }
+
+  .section {
+    width: 90%;
+    padding: 75px 0;
+  }
+
+  .music-section {
+    width: 90%;
+    max-width: 520px;
+    padding: 45px 0 85px;
+  }
+
+  .song-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .song-card {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .cover {
+    width: clamp(100px, 29vw, 135px);
+  }
+
+  .song-info h3 {
+    font-size: clamp(19px, 5vw, 25px);
+  }
+
+  .song-number {
+    margin-bottom: 8px;
+  }
+
+  .open-song {
+    margin-top: 12px;
+  }
+
+  .area-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .area-card {
+    min-height: 165px;
+    padding: 23px;
+  }
+
+  .final-section {
+    padding: 80px 20px 100px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .song-card {
+    gap: 12px;
+  }
+
+  .cover {
+    width: 95px;
+  }
+
+  .song-info h3 {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* VINTAGE PAPER / COSMIC SCRAPBOOK THEME */
+:root {
+  --bg: #cbb58b;
+  --white: #302319;
+  --gold: #702b24;
+  --muted: #766047;
+  --purple: #98552f;
+  --line: rgba(48,35,25,.22);
+}
+body {
+  background: #cbb58b;
+  color: #302319;
+  font-family: 'DM Sans', sans-serif;
+}
+#universe {
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(112,43,36,.12), transparent 42%),
+    radial-gradient(ellipse at 85% 65%, rgba(152,85,47,.12), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(167,123,53,.16), transparent 45%),
+    #cbb58b;
+}
+#stars { opacity: .42; }
+.nebula { opacity: .08; filter: blur(115px); }
+.shooting-star {
+  background: linear-gradient(90deg, transparent, #702b24, transparent);
+  opacity: 0;
+}
+nav {
+  border-bottom: 1px solid rgba(48,35,25,.18);
+  backdrop-filter: blur(12px);
+}
+.logo {
+  color: #302319;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 3px;
+}
+.nav-links > a {
+  color: #702b24;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+.hero h1, .section-heading h2, .song-info h3,
+.area-card h3, .final-section h2 {
+  font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+  color: #302319;
+}
+.hero h1 span, .section-heading h2 span,
+.final-section h2 span { color: #702b24; }
+.eyebrow, .song-number, .open-song, .area-arrow {
+  color: #702b24;
+  font-family: 'DM Mono', monospace;
+}
+.hero-description, .section-heading p, .song-info p,
+.area-card p, .final-section p, footer, .scroll-hint {
+  color: #766047;
+}
+.primary-link {
+  border-color: rgba(112,43,36,.65);
+  color: #702b24;
+  font-family: 'DM Mono', monospace;
+}
+.primary-link:hover {
+  background: #702b24;
+  color: #e4d3ad;
+  box-shadow: 0 0 28px rgba(112,43,36,.16);
+}
+.song-card, .area-card {
+  border: 1px solid rgba(48,35,25,.24);
+  border-radius: 3px;
+  background: rgba(228,211,173,.58);
+  box-shadow: 5px 6px 0 rgba(48,35,25,.07);
+  backdrop-filter: blur(8px);
+}
+.song-card:hover, .area-card:hover {
+  border-color: rgba(112,43,36,.55);
+  background: rgba(228,211,173,.88);
+}
+.cover {
+  border-radius: 2px;
+  border: 1px solid rgba(48,35,25,.2);
+}
+.song-info h3 { color: #302319; }
+.area-icon, .star-symbol { color: #98552f; }
+footer { border-top: 1px solid rgba(48,35,25,.2); }
+.scroll-hint::after {
+  background: linear-gradient(#702b24, transparent);
+}
+@media (max-width: 768px) {
+  .song-grid { grid-template-columns: 1fr; }
+  .song-card { max-width: 620px; margin: 0 auto; width: 100%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="universe">
+  <canvas id="stars"></canvas>
+  <div class="nebula one"></div>
+  <div class="nebula two"></div>
+  <div class="nebula three"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star"></div>
+</div>
+
+
+
+<main>
+
+  <!-- AREA 1: THE BEGINNING -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div>
+
+      <h1>
+        Beyond
+        <span>the stars.</span>
+      </h1>
+
+      <p class="hero-description">
+        Somewhere between a thousand stars and endless galaxies,
+        there's a little universe waiting to be explored.
+        Take your time. There's no rush here.
+      </p>
+    </div>
+
+    <div class="scroll-hint">By : Ra</div>
+  </section>
+
+  <!-- AREA 3: SONG IN THE STARS -->
+  <section class="music-section" id="music">
+    <div class="section-heading">
+      <div class="eyebrow">A CONSTELLATION OF MELODIES</div>
+      <h2>A little <span>melody.</span></h2>
+      <p>ONE SONG. ONE LITTLE UNIVERSE.</p>
+    </div>
+
+    <div class="song-grid">
+      <a href="loving-machine.html" class="song-card">
+        <div class="cover">
+          <img src="lovingmachine.jpeg" alt="Loving Machine cover">
+        </div>
+        <div class="song-info">
+          <div class="song-number">01 — A LITTLE DAYDREAM</div>
+          <h3>Loving Machine</h3>
+          <p>TV Girl</p>
+          <span class="open-song">OPEN SONG ↗</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- CLOSING -->
+  <section class="final-section">
+    <div class="star-symbol">✦</div>
+    <div class="eyebrow">A NOTE FROM THIS UNIVERSE</div>
+    <h2>Not all stars are <span>far away.</span></h2>
+    <p>
+      Some are hidden in little moments,
+      quiet melodies, and things we almost missed.
+      Maybe you'll find a few of them here.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  BEYOND.STARS &nbsp; ✦ &nbsp; To : Rev
+</footer>
+
+<script>
+/* STAR FIELD */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let width, height;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  stars = Array.from({ length: Math.min(180, Math.floor(width / 5)) }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 1.2 + .2,
+    alpha: Math.random() * .7 + .2,
+    speed: Math.random() * .008 + .002,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawStars(time) {
+  ctx.clearRect(0, 0, width, height);
+
+  stars.forEach(star => {
+    const flicker = Math.sin(time * star.speed + star.phase);
+    const alpha = star.alpha * (.65 + flicker * .35);
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,248,231,${alpha})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+requestAnimationFrame(drawStars);
+
+
+</script>
+
+</body>
+</html>
